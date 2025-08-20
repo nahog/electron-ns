@@ -1,3 +1,8 @@
+/* Import responsive design system, animations, and accessibility */
+@import './responsive.css';
+@import './animations.css';
+@import './accessibility.css';
+
 /* Global styles */
 * {
   margin: 0;
@@ -14,17 +19,66 @@ body {
   background-color: #f5f5f5;
   color: #333;
   line-height: 1.6;
+  overflow-x: hidden;
 }
 
 #root {
   height: 100vh;
   width: 100vw;
+  overflow: hidden;
 }
 
 /* Utility classes */
 .page {
-  padding: 2rem;
+  padding: var(--spacing-xl);
   text-align: center;
-  font-size: 1.2rem;
+  font-size: var(--font-lg);
   color: #666;
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Ensure scrolling works properly on all elements */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+
+/* Webkit scrollbar styling */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Focus styles for accessibility */
+*:focus {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Selection styles */
+::selection {
+  background-color: rgba(102, 126, 234, 0.2);
+  color: inherit;
 }

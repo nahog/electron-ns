@@ -1,0 +1,303 @@
+/* Glucose Display Component Styles */
+.glucose-display {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.glucose-display::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #e9ecef;
+  transition: background-color 0.3s ease;
+}
+
+/* Color coding for glucose ranges */
+.glucose-display.glucose-low {
+  border-color: #dc3545;
+  background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+}
+
+.glucose-display.glucose-low::before {
+  background: #dc3545;
+}
+
+.glucose-display.glucose-normal {
+  border-color: #28a745;
+  background: linear-gradient(135deg, #f8fff9 0%, #ffffff 100%);
+}
+
+.glucose-display.glucose-normal::before {
+  background: #28a745;
+}
+
+.glucose-display.glucose-high {
+  border-color: #fd7e14;
+  background: linear-gradient(135deg, #fff8f0 0%, #ffffff 100%);
+}
+
+.glucose-display.glucose-high::before {
+  background: #fd7e14;
+}
+
+/* No data state */
+.glucose-display.no-data {
+  border-color: #6c757d;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  opacity: 0.8;
+}
+
+.glucose-display.no-data::before {
+  background: #6c757d;
+}
+
+/* Loading state */
+.glucose-display.loading {
+  border-color: #667eea;
+  background: linear-gradient(135deg, #f0f2ff 0%, #ffffff 100%);
+}
+
+.glucose-display.loading::before {
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  animation: loading-pulse 2s ease-in-out infinite;
+}
+
+@keyframes loading-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* Glucose value container */
+.glucose-value-container {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.glucose-value {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #2c3e50;
+  transition: color 0.3s ease;
+}
+
+.glucose-display.glucose-low .glucose-value {
+  color: #dc3545;
+}
+
+.glucose-display.glucose-high .glucose-value {
+  color: #fd7e14;
+}
+
+.glucose-display.glucose-normal .glucose-value {
+  color: #28a745;
+}
+
+.glucose-display.no-data .glucose-value,
+.glucose-display.loading .glucose-value {
+  color: #6c757d;
+}
+
+.glucose-units {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #6c757d;
+  align-self: flex-end;
+  margin-bottom: 0.5rem;
+}
+
+/* Trend information */
+.glucose-trend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: 8px;
+}
+
+.trend-arrow {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #495057;
+  transition: transform 0.3s ease;
+}
+
+.glucose-display:hover .trend-arrow {
+  transform: scale(1.1);
+}
+
+.trend-description {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #6c757d;
+  text-transform: capitalize;
+}
+
+/* Timestamp */
+.glucose-timestamp {
+  font-size: 0.85rem;
+  color: #6c757d;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+/* Device information */
+.glucose-device {
+  font-size: 0.75rem;
+  color: #adb5bd;
+  font-style: italic;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #e9ecef;
+}
+
+/* Loading shimmer effect */
+.loading-shimmer {
+  background: linear-gradient(90deg, #f8f9fa 25%, #e9ecef 50%, #f8f9fa 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Hover effects */
+.glucose-display:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .glucose-display {
+    padding: 1.5rem;
+  }
+  
+  .glucose-value {
+    font-size: 2.8rem;
+  }
+  
+  .glucose-units {
+    font-size: 1rem;
+  }
+  
+  .trend-arrow {
+    font-size: 1.5rem;
+  }
+  
+  .trend-description {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .glucose-display {
+    padding: 1rem;
+  }
+  
+  .glucose-value {
+    font-size: 2.4rem;
+  }
+  
+  .glucose-value-container {
+    gap: 0.25rem;
+  }
+  
+  .glucose-trend {
+    gap: 0.5rem;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .glucose-display {
+    border-width: 3px;
+  }
+  
+  .glucose-display.glucose-low {
+    background: #fff;
+    border-color: #000;
+  }
+  
+  .glucose-display.glucose-low .glucose-value {
+    color: #000;
+  }
+  
+  .glucose-display.glucose-normal {
+    background: #fff;
+    border-color: #000;
+  }
+  
+  .glucose-display.glucose-normal .glucose-value {
+    color: #000;
+  }
+  
+  .glucose-display.glucose-high {
+    background: #fff;
+    border-color: #000;
+  }
+  
+  .glucose-display.glucose-high .glucose-value {
+    color: #000;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .glucose-display,
+  .glucose-display::before,
+  .glucose-value,
+  .trend-arrow {
+    transition: none;
+    animation: none;
+  }
+  
+  .glucose-display:hover {
+    transform: none;
+  }
+  
+  .glucose-display:hover .trend-arrow {
+    transform: none;
+  }
+}
+
+/* Focus styles for accessibility */
+.glucose-display:focus-within {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+  .glucose-display {
+    box-shadow: none;
+    border: 2px solid #000;
+    background: #fff !important;
+  }
+  
+  .glucose-display::before {
+    display: none;
+  }
+  
+  .glucose-value {
+    color: #000 !important;
+  }
+}

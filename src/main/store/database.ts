@@ -112,7 +112,8 @@ class DatabaseManager {
 
       console.log('Database schema initialized successfully');
     } catch (error) {
-      throw new DatabaseSchemaError(`Failed to initialize database schema: ${error.message}`, error);
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      throw new DatabaseSchemaError(`Failed to initialize database schema: ${errorMessage}`, error instanceof Error ? error : undefined);
     }
   }
 
@@ -139,7 +140,8 @@ class DatabaseManager {
 
       console.log('Database indexes created successfully');
     } catch (error) {
-      console.error('Failed to create database indexes:', error.message);
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      console.error('Failed to create database indexes:', errorMessage);
     }
   }
 
@@ -150,7 +152,8 @@ class DatabaseManager {
         this.db = null;
         console.log('Database connection closed');
       } catch (error) {
-        console.error('Error closing database:', error.message);
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        console.error('Error closing database:', errorMessage);
       }
     }
   }

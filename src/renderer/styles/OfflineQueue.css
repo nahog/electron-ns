@@ -1,0 +1,424 @@
+/**
+ * Styles for offline queue component
+ * Requirements: 6.1 - Offline queue display for pending treatments
+ */
+
+.offline-queue {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Full variant - complete queue display */
+.offline-queue.full {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-left: 4px solid #667eea;
+}
+
+.offline-queue.full .queue-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.offline-queue.full .queue-header h3 {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.offline-queue.full .queue-stats {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.85rem;
+}
+
+.offline-queue.full .stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.offline-queue.full .stat-label {
+  color: #6c757d;
+  font-weight: 500;
+}
+
+.offline-queue.full .stat-value {
+  color: #495057;
+  font-weight: 600;
+}
+
+/* Queue content */
+.offline-queue.full .queue-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.offline-queue.full .queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.offline-queue.full .queue-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border-left: 3px solid #ffc107;
+  transition: background-color 0.2s ease;
+}
+
+.offline-queue.full .queue-item:hover {
+  background: #e9ecef;
+}
+
+.offline-queue.full .queue-item.more-items {
+  background: #e9ecef;
+  border-left-color: #6c757d;
+  font-style: italic;
+  color: #6c757d;
+}
+
+.offline-queue.full .item-icon {
+  font-size: 1.2rem;
+  opacity: 0.8;
+}
+
+.offline-queue.full .item-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.offline-queue.full .item-title {
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 0.9rem;
+}
+
+.offline-queue.full .item-details {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #6c757d;
+}
+
+.offline-queue.full .item-date {
+  font-weight: 500;
+}
+
+.offline-queue.full .item-notes {
+  font-style: italic;
+}
+
+.offline-queue.full .item-status {
+  display: flex;
+  align-items: center;
+}
+
+.offline-queue.full .status-pending {
+  background: #ffc107;
+  color: #212529;
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Queue actions */
+.offline-queue.full .queue-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e9ecef;
+}
+
+.offline-queue.full .sync-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.offline-queue.full .sync-button:hover:not(:disabled) {
+  background: #5a6fd8;
+  transform: translateY(-1px);
+}
+
+.offline-queue.full .sync-button:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.offline-queue.full .button-spinner,
+.offline-queue.full .loading-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.offline-queue.full .offline-notice {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #6c757d;
+  font-style: italic;
+}
+
+.offline-queue.full .queue-footer {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #e9ecef;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #6c757d;
+}
+
+/* Empty state */
+.offline-queue.full .queue-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2rem;
+  color: #28a745;
+}
+
+.offline-queue.full .empty-icon {
+  font-size: 2rem;
+}
+
+.offline-queue.full .empty-message {
+  font-weight: 600;
+}
+
+/* Error state */
+.offline-queue.full .queue-error {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: rgba(220, 53, 69, 0.1);
+  border: 1px solid rgba(220, 53, 69, 0.2);
+  border-radius: 6px;
+  color: #721c24;
+  margin-bottom: 1rem;
+}
+
+/* Loading state */
+.offline-queue.full .queue-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 2rem;
+  color: #6c757d;
+}
+
+/* Compact variant */
+.offline-queue.compact {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 0.75rem;
+  border-left: 3px solid #ffc107;
+}
+
+.offline-queue.compact .queue-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.offline-queue.compact .queue-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.offline-queue.compact .queue-icon {
+  font-size: 1rem;
+}
+
+.offline-queue.compact .queue-title {
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 0.9rem;
+}
+
+.offline-queue.compact .queue-count {
+  background: #ffc107;
+  color: #212529;
+  padding: 0.2rem 0.5rem;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.offline-queue.compact .sync-button.compact {
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.offline-queue.compact .sync-button.compact:hover:not(:disabled) {
+  background: #5a6fd8;
+}
+
+.offline-queue.compact .sync-button.compact:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+}
+
+/* Badge variant */
+.offline-queue.badge {
+  display: inline-flex;
+}
+
+.offline-queue.badge .queue-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: #ffc107;
+  color: #212529;
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: help;
+}
+
+.offline-queue.badge .queue-icon {
+  font-size: 0.8rem;
+}
+
+.offline-queue.badge .queue-count {
+  min-width: 1.2rem;
+  text-align: center;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .offline-queue.full {
+    padding: 1rem;
+  }
+  
+  .offline-queue.full .queue-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .offline-queue.full .queue-stats {
+    align-self: stretch;
+    justify-content: space-between;
+  }
+  
+  .offline-queue.full .queue-item {
+    padding: 0.5rem;
+  }
+  
+  .offline-queue.full .item-details {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  
+  .offline-queue.compact .queue-summary {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+}
+
+/* Dark theme support */
+@media (prefers-color-scheme: dark) {
+  .offline-queue.full {
+    background: #2c3e50;
+    color: #ecf0f1;
+  }
+  
+  .offline-queue.full .queue-header h3 {
+    color: #ecf0f1;
+  }
+  
+  .offline-queue.full .queue-item {
+    background: #34495e;
+  }
+  
+  .offline-queue.full .queue-item:hover {
+    background: #3c5a78;
+  }
+  
+  .offline-queue.full .item-title {
+    color: #ecf0f1;
+  }
+  
+  .offline-queue.compact {
+    background: #34495e;
+    color: #ecf0f1;
+  }
+  
+  .offline-queue.compact .queue-title {
+    color: #ecf0f1;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .offline-queue.full {
+    border: 2px solid #000;
+  }
+  
+  .offline-queue.full .sync-button {
+    border: 2px solid #000;
+  }
+  
+  .offline-queue.compact {
+    border: 2px solid #000;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .offline-queue.full .sync-button,
+  .offline-queue.full .queue-item {
+    transition: none;
+  }
+  
+  .offline-queue.full .button-spinner,
+  .offline-queue.full .loading-spinner {
+    animation: none;
+  }
+}

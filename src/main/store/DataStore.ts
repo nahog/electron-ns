@@ -1,7 +1,7 @@
 import Database from 'better-sqlite3';
 import DatabaseManager from './database';
 import { handleDatabaseError, DatabaseQueryError } from './database-errors';
-import { GlucoseEntry, Treatment, AppSettings, SyncQueueItem } from '../../renderer/types/data-models';
+import { GlucoseEntry, Treatment, AppSettings, SyncQueueItem } from '../../shared/types';
 
 export interface DateRange {
   start: Date;
@@ -177,7 +177,7 @@ export class DataStore {
             treatment.enteredBy,
             treatment.notes || null,
             treatment.duration || null,
-            treatment.synced || false
+            treatment.synced ? 1 : 0
           );
         }
       });

@@ -268,11 +268,7 @@ export function createDefaultAppSettings(): AppSettings {
     developmentMode: false,
     theme: 'system',
     notifications: true,
-    autoStart: false,
-    glucoseThresholds: {
-      low: 70,
-      high: 180
-    }
+    autoStart: false
   };
 }
 

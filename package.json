@@ -5,7 +5,7 @@
   "license": "ISC",
   "author": "nahog@msn.com",
   "type": "commonjs",
-  "main": "dist/main/main.js",
+  "main": "dist/main/main/main.js",
   "homepage": "./",
   "scripts": {
     "start": "electron .",
@@ -16,12 +16,21 @@
     "build:watch": "concurrently \"npm run build:main -- --watch\" \"npm run build:renderer -- --watch\"",
     "test": "jest",
     "test:watch": "jest --watch",
-    "clean": "rimraf dist"
+    "test:unit": "jest --testPathIgnorePatterns=integration --testPathIgnorePatterns=performance",
+    "test:integration": "jest --testPathPattern=integration",
+    "test:integration:run": "ts-node src/__tests__/integration/test-runner.ts",
+    "test:performance": "jest --testPathPattern=performance --testTimeout=30000",
+    "test:all": "npm run test:unit && npm run test:integration && npm run test:performance",
+    "clean": "rimraf dist",
+    "rebuild": "electron-rebuild",
+    "postinstall": "electron-rebuild"
   },
   "dependencies": {
     "axios": "^1.6.0",
     "better-sqlite3": "^12.2.0",
     "chart.js": "^4.4.0",
+    "chartjs-adapter-date-fns": "^3.0.0",
+    "date-fns": "^4.1.0",
     "react": "^18.2.0",
     "react-chartjs-2": "^5.2.0",
     "react-dom": "^18.2.0",
@@ -31,6 +40,7 @@
   "devDependencies": {
     "@testing-library/jest-dom": "^6.1.0",
     "@testing-library/react": "^14.1.0",
+    "@testing-library/user-event": "^14.6.1",
     "@types/better-sqlite3": "^7.6.13",
     "@types/jest": "^29.5.0",
     "@types/node": "^20.10.0",
@@ -39,6 +49,7 @@
     "concurrently": "^8.2.0",
     "css-loader": "^6.8.0",
     "electron": "^37.3.0",
+    "electron-rebuild": "^3.2.9",
     "electron-reload": "^2.0.0-alpha.1",
     "html-webpack-plugin": "^5.6.0",
     "identity-obj-proxy": "^3.0.0",

@@ -1,0 +1,264 @@
+.treatment-entry {
+  background: var(--card-background, #ffffff);
+  border-radius: 12px;
+  padding: var(--spacing-lg);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all var(--duration-normal) var(--ease-out);
+  animation: fadeInUp var(--duration-normal) var(--ease-out);
+  border: 1px solid var(--border-color, #e9ecef);
+}
+
+.treatment-entry-header {
+  margin-bottom: var(--spacing-lg);
+  text-align: center;
+  animation: fadeInDown var(--duration-normal) var(--ease-out) 0.1s both;
+}
+
+.treatment-entry-header h3 {
+  margin: 0 0 var(--spacing-sm) 0;
+  color: var(--text-primary, #333333);
+  font-size: var(--font-xl);
+  font-weight: 600;
+  transition: color var(--duration-normal) var(--ease-out);
+}
+
+.treatment-entry-header p {
+  margin: 0;
+  color: var(--text-secondary, #666666);
+  font-size: var(--font-sm);
+  transition: color var(--duration-normal) var(--ease-out);
+}
+
+.treatment-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+  animation: fadeInUp var(--duration-normal) var(--ease-out) 0.2s both;
+}
+
+.treatment-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  border: 2px solid var(--border-color, #e9ecef);
+  border-radius: 12px;
+  background: var(--button-background, #ffffff);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-out);
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+
+.treatment-btn:hover:not(:disabled) {
+  border-color: var(--primary-color, #667eea);
+  background: var(--button-hover-background, #f8f9fa);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.treatment-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+  transition-duration: var(--duration-fast);
+}
+
+.treatment-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left var(--duration-slow) var(--ease-out);
+}
+
+.treatment-btn:hover::before {
+  left: 100%;
+}
+
+.treatment-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.treatment-btn:focus {
+  outline: none;
+  border-color: var(--primary-color, #667eea);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+.btn-icon {
+  font-size: var(--font-3xl);
+  flex-shrink: 0;
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.treatment-btn:hover:not(:disabled) .btn-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.btn-content {
+  flex: 1;
+}
+
+.btn-title {
+  font-weight: 600;
+  color: var(--text-primary, #333333);
+  font-size: var(--font-base);
+  margin-bottom: var(--spacing-xs);
+  transition: color var(--duration-normal) var(--ease-out);
+}
+
+.btn-description {
+  color: var(--text-secondary, #666666);
+  font-size: var(--font-sm);
+  line-height: 1.4;
+  transition: color var(--duration-normal) var(--ease-out);
+}
+
+.sensor-btn:hover:not(:disabled) {
+  border-color: var(--sensor-color, #667eea);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.15);
+}
+
+.infusion-btn:hover:not(:disabled) {
+  border-color: var(--infusion-color, #28a745);
+  box-shadow: 0 8px 20px rgba(40, 167, 69, 0.15);
+}
+
+.offline-notice {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--warning-background, #fff3cd);
+  border: 1px solid var(--warning-border, #ffeaa7);
+  border-radius: 8px;
+  color: var(--warning-text, #856404);
+  font-size: var(--font-sm);
+  animation: slideInDown var(--duration-normal) var(--ease-out);
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.offline-icon {
+  font-size: var(--font-lg);
+  animation: pulse var(--duration-slow) infinite;
+}
+
+/* Dark theme support */
+@media (prefers-color-scheme: dark) {
+  .treatment-entry {
+    --card-background: #2d3748;
+    --text-primary: #ffffff;
+    --text-secondary: #a0aec0;
+    --border-color: #4a5568;
+    --button-background: #1a202c;
+    --button-hover-background: #2d3748;
+    --primary-color: #4299e1;
+    --sensor-color: #4299e1;
+    --infusion-color: #48bb78;
+    --warning-background: #744210;
+    --warning-border: #d69e2e;
+    --warning-text: #faf089;
+  }
+}
+
+/* Enhanced responsive design */
+@media (max-width: 992px) {
+  .treatment-entry {
+    padding: var(--spacing-md);
+  }
+}
+
+@media (max-width: 768px) {
+  .treatment-buttons {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-sm);
+  }
+  
+  .treatment-btn {
+    padding: var(--spacing-sm);
+    border-radius: 8px;
+  }
+  
+  .btn-icon {
+    font-size: var(--font-2xl);
+  }
+  
+  .btn-title {
+    font-size: var(--font-sm);
+  }
+  
+  .btn-description {
+    font-size: var(--font-xs);
+  }
+  
+  .treatment-entry-header {
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .treatment-entry-header h3 {
+    font-size: var(--font-lg);
+  }
+}
+
+@media (max-width: 576px) {
+  .treatment-entry {
+    padding: var(--spacing-sm);
+    border-radius: 8px;
+  }
+  
+  .treatment-btn {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+  }
+  
+  .btn-icon {
+    font-size: var(--font-4xl);
+  }
+  
+  .btn-content {
+    text-align: center;
+  }
+  
+  .offline-notice {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--spacing-xs);
+  }
+}
+
+/* Touch-friendly adjustments */
+@media (hover: none) and (pointer: coarse) {
+  .treatment-btn {
+    min-height: 60px;
+  }
+  
+  .treatment-btn:hover:not(:disabled) {
+    transform: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+  
+  .treatment-btn:hover:not(:disabled) .btn-icon {
+    transform: none;
+  }
+  
+  .treatment-btn::before {
+    display: none;
+  }
+}
+
+/* Stagger animation for treatment buttons */
+.treatment-buttons .treatment-btn:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.treatment-buttons .treatment-btn:nth-child(2) {
+  animation-delay: 0.2s;
+}

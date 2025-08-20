@@ -1,0 +1,309 @@
+/* Glucose Trend Chart Component Styles */
+.glucose-trend-chart {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Chart container */
+.chart-container {
+  flex: 1;
+  position: relative;
+  min-height: 200px;
+}
+
+/* Chart legend */
+.chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: 8px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.legend-color.target-range {
+  background: #28a745;
+}
+
+.legend-color.low-range {
+  background: #fd7e14;
+}
+
+.legend-color.high-range {
+  background: #dc3545;
+}
+
+.legend-text {
+  color: #495057;
+}
+
+/* Chart info */
+.chart-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e9ecef;
+  font-size: 0.8rem;
+  color: #6c757d;
+}
+
+.data-points {
+  font-weight: 600;
+}
+
+.time-range {
+  font-style: italic;
+}
+
+/* Loading state */
+.glucose-trend-chart.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f0f2ff 0%, #ffffff 100%);
+  border: 2px solid #667eea;
+}
+
+.loading-overlay {
+  text-align: center;
+  color: #667eea;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e9ecef;
+  border-top: 4px solid #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-overlay p {
+  margin: 0;
+  font-weight: 500;
+}
+
+/* No data state */
+.glucose-trend-chart.no-data,
+.glucose-trend-chart.insufficient-data {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  border: 2px dashed #dee2e6;
+}
+
+.no-data-message {
+  text-align: center;
+  color: #6c757d;
+  max-width: 300px;
+}
+
+.no-data-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.6;
+}
+
+.no-data-message h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #495057;
+  margin: 0 0 0.5rem 0;
+}
+
+.no-data-message p {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  margin: 0 0 0.5rem 0;
+}
+
+.data-info {
+  font-size: 0.8rem !important;
+  color: #28a745 !important;
+  font-weight: 500 !important;
+  margin-top: 1rem !important;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .glucose-trend-chart {
+    padding: 0.75rem;
+  }
+  
+  .chart-legend {
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  
+  .legend-item {
+    font-size: 0.8rem;
+  }
+  
+  .chart-info {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+  
+  .chart-info .time-range {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .glucose-trend-chart {
+    padding: 0.5rem;
+  }
+  
+  .chart-legend {
+    gap: 0.75rem;
+  }
+  
+  .legend-item {
+    font-size: 0.75rem;
+    gap: 0.25rem;
+  }
+  
+  .legend-color {
+    width: 10px;
+    height: 10px;
+  }
+  
+  .no-data-icon {
+    font-size: 2.5rem;
+  }
+  
+  .no-data-message h4 {
+    font-size: 1rem;
+  }
+  
+  .no-data-message p {
+    font-size: 0.85rem;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .glucose-trend-chart {
+    border: 2px solid #000;
+    background: #fff;
+  }
+  
+  .chart-legend {
+    background: #f8f9fa;
+    border: 1px solid #000;
+  }
+  
+  .legend-color {
+    border-color: #000;
+  }
+  
+  .legend-text {
+    color: #000;
+  }
+  
+  .chart-info {
+    border-top-color: #000;
+    color: #000;
+  }
+  
+  .no-data-message h4,
+  .no-data-message p {
+    color: #000;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner {
+    animation: none;
+  }
+  
+  .glucose-trend-chart {
+    transition: none;
+  }
+}
+
+/* Focus styles for accessibility */
+.glucose-trend-chart:focus-within {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+  .glucose-trend-chart {
+    box-shadow: none;
+    border: 1px solid #000;
+    background: #fff !important;
+  }
+  
+  .chart-legend {
+    background: #f8f9fa !important;
+  }
+  
+  .loading-spinner {
+    animation: none;
+  }
+}
+
+/* Chart.js canvas styling */
+.glucose-trend-chart canvas {
+  border-radius: 8px;
+}
+
+/* Hover effects */
+.glucose-trend-chart:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Custom scrollbar for overflow content */
+.glucose-trend-chart::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.glucose-trend-chart::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.glucose-trend-chart::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.glucose-trend-chart::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
